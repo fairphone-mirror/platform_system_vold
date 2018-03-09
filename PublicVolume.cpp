@@ -35,6 +35,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <signal.h>
 
 using android::base::StringPrintf;
 
@@ -207,6 +208,8 @@ status_t PublicVolume::doMount() {
     }
 
     dev_t before = GetDevice(mFuseWrite);
+
+    signal(SIGCHLD, SIG_IGN);
 
     if (!(mFusePid = fork())) {
         if (getMountFlags() & MountFlags::kPrimary) {
