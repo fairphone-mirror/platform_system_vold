@@ -29,7 +29,6 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-#include <signal.h>
 
 using android::base::StringPrintf;
 
@@ -89,8 +88,6 @@ status_t EmulatedVolume::doMount() {
     }
 
     dev_t before = GetDevice(mFuseWrite);
-
-    signal(SIGCHLD, SIG_IGN);
 
     if (!(mFusePid = fork())) {
         if (execl(kFusePath, kFusePath,
