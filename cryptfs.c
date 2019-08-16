@@ -61,6 +61,7 @@
 #include "f2fs_sparseblock.h"
 #include "CheckBattery.h"
 #include "Process.h"
+#include "vendor_post_fs_data_init.h"
 
 #include <bootloader_message/bootloader_message.h>
 #include <hardware/keymaster0.h>
@@ -1949,6 +1950,8 @@ static int cryptfs_restart_internal(int restart_main)
             SLOGE("Failed to setexeccon");
             return -1;
         }
+
+        vendor_post_fs_data_load_properties();
 
         property_set("vold.decrypt", "trigger_load_persist_props");
         /* Create necessary paths on /data */

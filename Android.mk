@@ -29,6 +29,7 @@ common_src_files := \
 	Benchmark.cpp \
 	TrimTask.cpp \
 	secontext.cpp \
+	vendor_post_fs_data_init.cpp \
 	main.cpp
 
 crypto_src_files := \
@@ -136,6 +137,14 @@ LOCAL_STATIC_LIBRARIES := libvold $(common_static_libraries)
 
 ifeq ($(TARGET_HW_DISK_ENCRYPTION),true)
 LOCAL_SHARED_LIBRARIES += libcryptfs_hw
+endif
+
+# Allow vendor implementations to hook into the boot process directly after
+# userdata is mounted and decrypted, but before the framework is fully
+# initialized.
+# This hook is only called on encrypted devices.
+ifneq ($(strip $(TARGET_VOLD_VENDOR_LIB)),)
+LOCAL_WHOLE_STATIC_LIBRARIES += $(TARGET_VOLD_VENDOR_LIB)
 endif
 
 include $(BUILD_EXECUTABLE)
