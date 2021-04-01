@@ -105,6 +105,9 @@ status_t ReadMetadataUntrusted(const std::string& path, std::string* fsType, std
 status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>* output = nullptr,
                     security_context_t context = nullptr);
 
+status_t ForkExecvpTimeout(const std::vector<std::string>& args, std::vector<std::string>* output = nullptr,
+                    security_context_t context = nullptr);
+
 pid_t ForkExecvpAsync(const std::vector<std::string>& args);
 
 /* Gets block device size in bytes */
