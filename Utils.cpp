@@ -639,6 +639,15 @@ static status_t readMetadata(const std::string& path, std::string* fsType, std::
 
     std::vector<std::string> output;
     status_t res = ForkExecvp(cmd, &output, untrusted ? sBlkidUntrustedContext : sBlkidContext);
+
+    int count = 0;
+
+    while(res != OK && count < 5){
+        LOG(WARNING) << "blkid failed. retry " << path << " count = " << count;
+        res = ForkExecvp(cmd, &output, untrusted ? sBlkidUntrustedContext : sBlkidContext);
+        count++;
+    }
+
     if (res != OK) {
         LOG(WARNING) << "blkid failed to identify " << path;
         return res;
