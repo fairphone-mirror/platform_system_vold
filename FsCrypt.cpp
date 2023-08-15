@@ -864,6 +864,13 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
             if (!prepare_dir(vendor_de_path, 0771, AID_ROOT, AID_ROOT)) return false;
         }
 
+        auto path_test = android::vold::BuildDataPath(volume_uuid);
+        if (android::vold::pathExists(path_test)) {
+            LOG(ERROR) << ">>> Path exists: " << path_test;
+        } else {
+            LOG(ERROR) << ">>> Path does not exist: " << path_test;
+        }
+
         if (!prepare_dir(misc_de_path, 01771, AID_SYSTEM, AID_MISC)) return false;
         if (!prepare_dir(user_de_path, 0771, AID_SYSTEM, AID_SYSTEM)) return false;
 

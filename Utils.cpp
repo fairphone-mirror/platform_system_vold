@@ -475,6 +475,7 @@ status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid,
 }
 
 status_t ForceUnmount(const std::string& path) {
+    PLOG(ERROR) << "ForceUnmount start unmount path is >> " << path;
     const char* cpath = path.c_str();
     if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
         return OK;

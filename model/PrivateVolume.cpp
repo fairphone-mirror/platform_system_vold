@@ -141,6 +141,7 @@ status_t PrivateVolume::doDestroy() {
 }
 
 status_t PrivateVolume::doMount() {
+    LOG(ERROR) << "PrivateVolume::doMount start >>";
     if (readMetadata()) {
         LOG(ERROR) << getId() << " failed to read metadata";
         return -EIO;
@@ -205,7 +206,7 @@ status_t PrivateVolume::doMount() {
         PLOG(ERROR) << getId() << " failed to prepare";
         return -EIO;
     }
-
+    LOG(ERROR) << "PrivateVolume::doMount success >>";
     return OK;
 }
 
