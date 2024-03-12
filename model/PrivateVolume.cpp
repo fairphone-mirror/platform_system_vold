@@ -125,7 +125,7 @@ status_t PrivateVolume::doDestroy() {
     // TODO(b/149396179) there appears to be a race somewhere in the system where trying
     // to delete the device fails with EBUSY; for now, work around this by retrying.
     bool ret;
-    int tries = 40;
+    int tries = 60;
     while (tries-- > 0) {
         ret = dm.DeleteDevice(getId());
         if (ret || errno != EBUSY) {
